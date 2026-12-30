@@ -27,8 +27,8 @@ def main():
                 print("Vehiculul nu a fost gasit.")
         elif choice == "2":
             plate_number = input("Introdu numarul de inmatriculare: ")
-            new_km = int(input("Introdu noul kilometraj (km): "))
             try:
+                new_km = int(input("Introdu noul kilometraj (km): "))
                 vehicle = update_mileage(vehicles_by_plate, plate_number, new_km)
                 if vehicle:
                     print(f"Kilometraj actualizat: {vehicle.mileage_km} km")
@@ -42,7 +42,7 @@ def main():
             
             alerts = get_expiring_alerts(compliance_items, days_threshold)
             if alerts:
-                print(f"Alerte pentru documente expiring in {days_threshold} zile:")
+                print(f"Alerte pentru documente expira in {days_threshold} zile:")
                 for days_left, item in alerts:
                     print(f"  {item.doc_type} (vehicul #{item.vehicle_id}): {days_left} zile")
             else:

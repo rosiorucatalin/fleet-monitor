@@ -4,7 +4,10 @@ from datetime import date
 from pathlib import Path
 from models import Vehicle, ComplianceItem
 
-def save_data(vehicles, compliance_items, filepath="data/fleet.json"):
+BASE_DIR = Path(__file__).resolve().parent
+DATA_FILE = BASE_DIR / "data" / "fleet.json"
+
+def save_data(vehicles, compliance_items, filepath=DATA_FILE):
     vehicles_data = [asdict(vehicle) for vehicle in vehicles]
     item_data = []
     for item in compliance_items:
@@ -19,7 +22,7 @@ def save_data(vehicles, compliance_items, filepath="data/fleet.json"):
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
 
-def load_data(filepath="data/fleet.json"):
+def load_data(filepath=DATA_FILE):
     try:
         with open(filepath, "r", encoding="utf-8") as f:
             data = json.load(f)
@@ -34,34 +37,34 @@ def load_data(filepath="data/fleet.json"):
 
 
 
-# if __name__ == "__main__":
-#     # 1. Creăm o mașină de probă
-#     masina_test = Vehicle(
-#         id=1,
-#         plate_number="B-123-ABC",
-#         make_model="Ford Transit",
-#         year=2021,
-#         mileage_km=85000,
-#         daily_rate=250.0,
-#         tank_capacity_liters=80.0,
-#         company_id=1
-#     )
+if __name__ == "__main__":
+    # 1. Creăm o mașină de probă
+    masina_test = Vehicle(
+        id=1,
+        plate_number="B-123-ABC",
+        make_model="Ford Transit",
+        year=2021,
+        mileage_km=85000,
+        daily_rate=250.0,
+        tank_capacity_liters=80.0,
+        company_id=1
+    )
 
-#     # 2. Creăm un document de probă (ITP) pentru mașina cu id=1
-#     itp_test = ComplianceItem(
-#         id=1,
-#         vehicle_id=1,
-#         doc_type="ITP",
-#         expiry_date=date(2027, 5, 14),
-#         company_id=1,
-#         notes="Verificare la service"
-#     )
+    # 2. Creăm un document de probă (ITP) pentru mașina cu id=1
+    itp_test = ComplianceItem(
+        id=1,
+        vehicle_id=1,
+        doc_type="ITP",
+        expiry_date=date(2027, 5, 14),
+        company_id=1,
+        notes="Verificare la service"
+    )
 
-#     # 3. Salvăm în fișierul JSON
-#     save_data([masina_test], [itp_test])
-#     print("Am salvat datele în data/fleet.json!")
+    # 3. Salvăm în fișierul JSON
+    save_data([masina_test], [itp_test])
+    print("Am salvat datele în data/fleet.json!")
 
-#     # 4. Citim datele înapoi din fișier și le afișăm
-#     vehicule_incarcate, acte_incarcate = load_data()
-#     print("\nVehicule încărcate:", vehicule_incarcate)
-#     print("Acte încărcate:", acte_incarcate)
+    # 4. Citim datele înapoi din fișier și le afișăm
+    vehicule_incarcate, acte_incarcate = load_data()
+    print("\nVehicule încărcate:", vehicule_incarcate)
+    print("Acte încărcate:", acte_incarcate)
