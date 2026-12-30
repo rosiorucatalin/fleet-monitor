@@ -1,0 +1,25 @@
+{
+  "vehicles": [
+    {
+      "id": 1,
+      "plate_number": "B-123-ABC",
+      "make_model": "Ford Transit",
+      "year": 2021,
+      "mileage_km": 85000,
+      "daily_rate": 250.0,
+      "tank_capacity_liters": 80.0,
+      "company_id": 1,
+      "is_available": true
+    }
+  ],
+  "compliance_items": [
+    {
+      "id": 1,
+      "vehicle_id": 1,
+      "doc_type": "ITP",
+      "expiry_date": "2027-05-14",
+      "company_id": 1,
+      "notes": "Verificare la service"
+    }
+  ]
+}
